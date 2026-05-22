@@ -1,0 +1,722 @@
+.hero {
+  background: transparent;
+  padding: var(--s-9) 0 var(--s-7);
+  position: relative;
+  overflow: hidden;
+}
+
+.heroTitle {
+  margin-top: var(--s-4);
+  margin-bottom: var(--s-4);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.heroSubText {
+  font-size: 1.1rem;
+  color: var(--tx-3);
+  max-width: 720px;
+  line-height: 1.7;
+}
+
+/* Telemetry Banner */
+.telemetryBanner {
+  position: relative;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.telemetryContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.telemetryTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.telemetryStatus {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--tx-4);
+}
+
+/* Filters */
+.filterTrack {
+  display: flex;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tx-4);
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  transition: all var(--dur-2) var(--ease);
+}
+
+.filterBtn:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.activeFilter {
+  color: var(--bg);
+  background: var(--accent) !important;
+}
+
+/* Layout */
+.viewLayout {
+  display: flex;
+  gap: var(--s-7);
+  align-items: flex-start;
+}
+
+.gridSection {
+  flex: 1;
+  min-width: 0; /* prevent layout blowout */
+}
+
+.subCategoryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.categoryHeader {
+  margin-bottom: var(--s-3);
+}
+
+/* Grid Leaders */
+.leadersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-5);
+}
+
+.personCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  cursor: pointer;
+}
+
+.cardSelected {
+  border-color: var(--accent) !important;
+  box-shadow: var(--sh-glow) !important;
+  background: var(--accent-light) !important;
+}
+
+.avatarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.personCodeBadge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--tx-4);
+  background: var(--bg-muted);
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+}
+
+.personInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.personTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.personName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--tx-1);
+}
+
+.personRole {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.personBio {
+  font-size: 0.85rem;
+  color: var(--tx-3);
+  line-height: 1.6;
+}
+
+.socialLink {
+  color: var(--tx-4);
+  transition: color var(--dur-2) var(--ease);
+}
+
+.socialLink:hover {
+  color: var(--accent);
+}
+
+/* Mini Metrics */
+.miniMetricsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--s-3) 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+
+.miniMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.miniMetricName {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--tx-4);
+  text-transform: uppercase;
+}
+
+.miniBarContainer {
+  height: 4px;
+  background: var(--bg-muted);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.miniBar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--r-full);
+}
+
+.inspectCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tx-4);
+  font-weight: 600;
+  margin-top: var(--s-2);
+  transition: color var(--dur-2) var(--ease);
+}
+
+.personCard:hover .inspectCta {
+  color: var(--accent);
+}
+
+.inspectArrow {
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.personCard:hover .inspectArrow {
+  transform: translateX(4px);
+}
+
+/* Grid Advisors */
+.advisorsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-4);
+}
+
+.advisorCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  cursor: pointer;
+  transition: all var(--dur-3) var(--ease);
+}
+
+.advisorCardExpanded {
+  border-color: var(--border-accent) !important;
+  box-shadow: var(--sh-3) !important;
+}
+
+.advisorTopRow {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.advisorHeaderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.advisorRole {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--tx-1);
+}
+
+.domainBadge {
+  font-size: 0.62rem !important;
+  width: fit-content;
+}
+
+.advisorNote {
+  font-size: 0.85rem;
+  color: var(--tx-3);
+  line-height: 1.5;
+}
+
+.advisorTelemetryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--tx-4);
+  margin-top: var(--s-2);
+  border-top: 1px dashed var(--border);
+  padding-top: var(--s-2);
+}
+
+.advisorSpecCode {
+  color: var(--tx-4);
+}
+
+.advisorExpandIndicator {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Advisor Expanded SubSheet */
+.advisorSubSheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: var(--s-4);
+  margin-top: var(--s-2);
+  animation: revealUp 0.3s var(--ease) both;
+}
+
+.subSheetGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+.subSheetCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subSheetLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--tx-4);
+  letter-spacing: 0.05em;
+}
+
+.subSheetVal {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tx-2);
+}
+
+.focusProjectsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border-top: 1px solid var(--border);
+  padding-top: var(--s-3);
+}
+
+.projectPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.projectPill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tx-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+}
+
+/* Dossier Column */
+.dossierColumn {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.dossierSticky {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s-4));
+}
+
+.dossierSheet {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--sh-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  position: relative;
+  animation: revealUp 0.4s var(--ease) both;
+}
+
+.closeDossierBtn {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--tx-4);
+  cursor: pointer;
+}
+
+.closeDossierBtn:hover {
+  color: var(--accent);
+}
+
+.dossierHeader {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-4);
+  margin-top: var(--s-2);
+}
+
+.dossierSystemLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--tx-4);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.dossierName {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--tx-1);
+}
+
+.dossierRole {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.dossierTelemetryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: var(--s-3) var(--s-4);
+}
+
+.dossierTelemetryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dossierTeleLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--tx-4);
+}
+
+.dossierTeleVal {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tx-2);
+  font-weight: 600;
+}
+
+.dossierMatrixSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.matrixTitle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--tx-4);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.matrixMetrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.matrixMetric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.matrixMetricTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.matrixMetricName {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tx-2);
+  font-weight: 500;
+}
+
+.matrixMetricVal {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.matrixMetricBar {
+  height: 5px;
+  background: var(--bg-muted);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.matrixMetricBarInner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--r-full);
+}
+
+.dossierScopeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.scopeDesc {
+  font-size: 0.85rem;
+  color: var(--tx-3);
+  line-height: 1.6;
+}
+
+.dossierDeploySection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.deployList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deployItem {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--tx-2);
+  font-family: var(--font-mono);
+}
+
+/* Empty Dossier State */
+.emptyDossier {
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.emptyDossierGrid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0,71,255,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,71,255,0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.emptyDossierText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  z-index: 1;
+  max-width: 260px;
+}
+
+.emptyIcon {
+  font-size: 2rem;
+  color: var(--border-strong);
+  font-family: var(--font-mono);
+}
+
+.emptyDossierText p {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--tx-4);
+  line-height: 1.6;
+}
+
+.emptyTelemetry {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* Join Card in Page */
+.joinBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-5);
+  padding: var(--s-9);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sh-3);
+}
+
+.joinTitle {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--tx-1);
+  letter-spacing: -0.03em;
+}
+
+.joinDesc {
+  font-size: 1rem;
+  color: var(--tx-3);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+/* Responsive Rules */
+@media (max-width: 1100px) {
+  .viewLayout {
+    flex-direction: column;
+  }
+  .dossierColumn {
+    width: 100%;
+  }
+  .dossierSticky {
+    position: static;
+  }
+  .dossierSheet {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .leadersGrid {
+    grid-template-columns: 1fr;
+  }
+  .advisorsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .telemetryContent {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .joinBox {
+    padding: var(--s-6) var(--s-4);
+  }
+  .joinTitle {
+    font-size: 1.45rem;
+  }
+  .filterTrack {
+    gap: 8px;
+  }
+  .filterBtn {
+    padding: 6px 12px;
+    font-size: 0.7rem;
+  }
+}

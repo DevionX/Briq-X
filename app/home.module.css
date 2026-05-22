@@ -1,0 +1,325 @@
+/* ═══════════════════════════════════
+   THEATRICAL HERO
+   ═══════════════════════════════════ */
+.hero {
+  min-height: calc(100dvh - var(--nav-h));
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.heroContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-height: calc(100dvh - var(--nav-h));
+  min-height: calc(100vh - var(--nav-h));
+  width: 100%;
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-6);
+  box-sizing: border-box;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--s-7);
+  align-items: center;
+  width: 100%;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--tx-1);
+  margin-bottom: var(--s-4);
+}
+
+.heroSub {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--tx-3);
+  line-height: 1.65;
+  margin-bottom: var(--s-6);
+  max-width: 600px;
+}
+
+.heroCtas {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════
+   MARQUEE
+   ═══════════════════════════════════ */
+.marqueeStrip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: var(--s-3) 0;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════
+   MARKET STATS
+   ═══════════════════════════════════ */
+.statsSection {
+  background: transparent;
+}
+
+.statsHeader {
+  margin-bottom: var(--s-6);
+  max-width: 580px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-5);
+}
+
+.statCardLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--tx-2);
+  margin-top: var(--s-3);
+}
+
+.statCardSub {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--tx-4);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════
+   PILLARS BENTO GRID
+   ═══════════════════════════════════ */
+.pillarsSection {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pillarsHeader {
+  margin-bottom: var(--s-7);
+  max-width: 720px;
+}
+
+.pillarsBento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--s-6);
+}
+
+.bentoWide {
+  grid-column: span 8;
+}
+
+.bentoNormal {
+  grid-column: span 4;
+}
+
+.pillarCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--s-6);
+}
+
+.pillarTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--tx-1);
+  margin-top: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.pillarDesc {
+  font-size: 0.88rem;
+  color: var(--tx-3);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: var(--s-5);
+}
+
+.pillarStat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+}
+
+.pillarStatVal {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--tx-1);
+}
+
+.pillarStatLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tx-4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════
+   WHAT FOUNDERS GET
+   ═══════════════════════════════════ */
+.outcomesLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.outcomesLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  position: sticky;
+  top: calc(var(--nav-h) + 40px);
+}
+
+.outcomesDesc {
+  font-size: 1rem;
+  color: var(--tx-3);
+  line-height: 1.7;
+  margin-bottom: var(--s-4);
+}
+
+.outcomesRight {
+  padding-top: var(--s-2);
+}
+
+/* ═══════════════════════════════════
+   BOTTOM CTA
+   ═══════════════════════════════════ */
+.bottomCta {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.bottomCtaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-6) var(--s-7);
+  box-shadow: var(--sh-2);
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.bottomCtaInner::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; width: 9px; height: 9px;
+  border-left: 1.5px solid var(--accent);
+  border-top: 1.5px solid var(--accent);
+}
+
+.bottomCtaLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.bottomCtaNum {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.bottomCtaTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--tx-1);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.bottomCtaSub {
+  font-size: 0.88rem;
+  color: var(--tx-3);
+}
+
+.bottomCtaActions {
+  display: flex;
+  gap: var(--s-4);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE DESIGN
+   ═══════════════════════════════════ */
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    text-align: center;
+    padding-top: var(--s-4);
+  }
+  .heroSub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .heroCtas {
+    justify-content: center;
+  }
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bentoWide, .bentoNormal {
+    grid-column: span 12;
+  }
+  .outcomesLayout {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+  .outcomesLeft {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  .bottomCtaInner {
+    padding: var(--s-5);
+  }
+  .bottomCtaLeft {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .bottomCtaActions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .bottomCtaActions a {
+    width: 100%;
+  }
+}

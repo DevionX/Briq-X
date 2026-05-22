@@ -1,0 +1,320 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+/* ── Background ── */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.1) brightness(0.5);
+  transform: scale(1.02);
+  transition: transform 8s ease-out;
+}
+
+.hero:hover .heroBgImg {
+  transform: scale(1.05);
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 13, 26, 0.3) 0%,
+    rgba(5, 13, 26, 0.1) 30%,
+    rgba(5, 13, 26, 0.5) 70%,
+    rgba(5, 13, 26, 0.95) 100%
+  );
+}
+
+.heroBgGradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    rgba(0, 102, 255, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Grid lines ── */
+.gridLines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 212, 255, 0.05) 30%,
+    rgba(0, 212, 255, 0.05) 70%,
+    transparent
+  );
+  animation: gridLineFade 4s ease-in-out infinite;
+}
+
+.gridLine:nth-child(1) { left: 16.66%; }
+.gridLine:nth-child(2) { left: 33.33%; }
+.gridLine:nth-child(3) { left: 50%; }
+.gridLine:nth-child(4) { left: 66.66%; }
+.gridLine:nth-child(5) { left: 83.33%; }
+.gridLine:nth-child(6) { left: 100%; }
+
+@keyframes gridLineFade {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.7; }
+}
+
+/* ── Scanline ── */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+  z-index: 2;
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Content ── */
+.heroContent {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 60px;
+  padding-bottom: 80px;
+  gap: var(--space-xl);
+}
+
+.heroInner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  align-self: flex-start;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── Headline ── */
+.headline {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  gap: 4px;
+}
+
+.headlineLine1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: var(--color-off-white);
+}
+
+.headlineLine2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+}
+
+.headlineLine3 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: var(--color-off-white);
+}
+
+/* ── Subheadline ── */
+.subheadline {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--color-muted);
+  line-height: 1.7;
+  max-width: 540px;
+  font-weight: 400;
+}
+
+/* ── CTA Group ── */
+.ctaGroup {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* ── Quick stats ── */
+.quickStats {
+  display: flex;
+  gap: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.quickStat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quickStatValue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--color-white), var(--color-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.quickStatLabel {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── Floating Badge ── */
+.floatingBadge {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.floatingBadgeInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: rgba(10, 22, 40, 0.9);
+  border: 1px solid var(--color-cyan-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+  white-space: nowrap;
+}
+
+.floatingBadgeIcon {
+  font-size: 2rem;
+}
+
+.floatingBadgeTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-white);
+}
+
+.floatingBadgeSubtitle {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* ── Scroll indicator ── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scrollLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-subtle);
+  font-family: var(--font-display);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollDot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 6px;
+  background: var(--color-cyan);
+  border-radius: var(--radius-full);
+  animation: scrollDotAnim 2s ease-in-out infinite;
+}
+
+@keyframes scrollDotAnim {
+  0%   { top: -6px; opacity: 1; }
+  100% { top: 40px; opacity: 0; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .floatingBadge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroContent {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+  .quickStats {
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .ctaGroup {
+    flex-direction: column;
+  }
+  .ctaGroup .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

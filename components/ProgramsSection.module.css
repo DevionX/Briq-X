@@ -1,0 +1,230 @@
+.programs {
+  background: linear-gradient(
+    180deg,
+    var(--color-navy) 0%,
+    var(--color-navy-mid) 50%,
+    var(--color-navy) 100%
+  );
+}
+
+.header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+/* ── Tracks grid ── */
+.tracksGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.trackCard {
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: relative;
+  transition: all var(--duration-mid) var(--ease-smooth);
+  backdrop-filter: blur(16px);
+}
+
+.trackCard:hover {
+  border-color: var(--color-cyan-border);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+.trackFeatured {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 255, 0.12),
+    rgba(0, 212, 255, 0.05)
+  );
+  border-color: var(--color-cyan-border);
+  box-shadow: var(--shadow-glow);
+}
+
+.trackSpecial {
+  background: linear-gradient(
+    135deg,
+    rgba(138, 43, 226, 0.08),
+    rgba(0, 212, 255, 0.04)
+  );
+  border-color: rgba(138, 43, 226, 0.2);
+}
+
+.featuredBadge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-electric));
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.trackTag {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-subtle);
+}
+
+.trackName {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+}
+
+.trackMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.trackDuration {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+}
+
+.trackSupport {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trackSupportItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.checkIcon {
+  color: var(--color-cyan);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Gateway ── */
+.gateway {
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.06), rgba(255, 140, 0, 0.03));
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.gateway::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.gatewayLabel {
+  margin-bottom: var(--space-lg);
+}
+
+.gatewayContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.gatewayTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-md);
+}
+
+.gatewayDesc {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.gatewayRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.gatewayItem {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.gatewayBullet {
+  color: var(--color-gold);
+  font-weight: 700;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .tracksGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .tracksGrid {
+    grid-template-columns: 1fr;
+  }
+  .gatewayContent {
+    grid-template-columns: 1fr;
+  }
+}

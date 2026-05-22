@@ -1,0 +1,232 @@
+.roadmap {
+  background: var(--color-navy-deep);
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+/* ── Timeline ── */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  margin-bottom: var(--space-xl);
+}
+
+.timelineItem {
+  position: relative;
+  padding: 0 var(--space-md);
+}
+
+.timelineItem:first-child { padding-left: 0; }
+.timelineItem:last-child  { padding-right: 0; }
+
+/* ── Connector ── */
+.connector {
+  position: absolute;
+  top: 32px;
+  right: -20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-subtle);
+}
+
+.connectorLine {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-subtle), var(--color-cyan-border));
+}
+
+.connectorArrow {
+  color: var(--color-cyan);
+  flex-shrink: 0;
+}
+
+/* ── Timeline cards ── */
+.timelineCard {
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  height: 100%;
+  backdrop-filter: blur(16px);
+  transition: all var(--duration-mid) var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.timelineCard:hover {
+  border-color: var(--color-cyan-border);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.timelineItem_current .timelineCard {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(0, 102, 255, 0.04));
+  border-color: var(--color-cyan-border);
+  box-shadow: var(--shadow-glow);
+}
+
+.timelineItem_vision .timelineCard {
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.06), rgba(255, 140, 0, 0.03));
+  border-color: rgba(255, 184, 0, 0.2);
+}
+
+.timelineYear {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.yearLabel {
+  font-family: var(--font-headline);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+}
+
+.targetList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 1;
+}
+
+.targetItem {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.targetDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── Partner section ── */
+.partnerHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.partnerTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+}
+
+.partnerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.partnerCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.partnerCardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.partnerIcon {
+  font-size: 2rem;
+}
+
+.partnerName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-white);
+}
+
+.contributionList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contributionItem {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.contributionItem svg {
+  color: var(--color-cyan);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .timelineItem {
+    padding: 0;
+  }
+  .connector {
+    display: none;
+  }
+  .partnerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .partnerGrid {
+    grid-template-columns: 1fr;
+  }
+}
